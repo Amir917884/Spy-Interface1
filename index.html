@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en" class=""><head><script>window.livecodes = window.livecodes || {};</script><title>Interface</title><meta name="title" content="Interface"><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><style id="__livecodes_styles__"></style><script src="https://cdn.jsdelivr.net/npm/es-module-shims@1.10.0/dist/es-module-shims.js" async=""></script><script type="importmap">{
+  "imports": {}
+}</script></head><body>
+
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spy Interface</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #222;
+        color: #0f0;
+        margin: 0;
+        padding: 0;
+    }
+    header {
+        background-color: #000;
+        padding: 15px;
+        text-align: center;
+        font-size: 24px;
+        font-weight: bold;
+        letter-spacing: 2px;
+    }
+    #messageArea {
+        height: 400px;
+        overflow-y: auto;
+        padding: 20px;
+        background-color: #111;
+        border-top: 2px solid #0f0;
+        border-bottom: 2px solid #0f0;
+    }
+    #inputContainer {
+        display: flex;
+        padding: 10px 20px;
+        background-color: #000;
+    }
+    #commandInput {
+        flex: 1;
+        padding: 10px;
+        font-size: 16px;
+        background-color: #333;
+        border: none;
+        color: #0f0;
+    }
+    #sendButton {
+        padding: 10px 20px;
+        margin-left: 10px;
+        font-size: 16px;
+        background-color: #0f0;
+        border: none;
+        cursor: pointer;
+        font-weight: bold;
+    }
+    #sendButton:hover {
+        background-color: #0c0;
+    }
+    .message {
+        margin-bottom: 10px;
+    }
+    .timestamp {
+        color: #555;
+        font-size: 12px;
+    }
+    .message-text {
+        display: inline-block;
+        margin-left: 10px;
+    }
+</style>
+
+
+<header>Spy Interface</header>
+<div id="messageArea"></div>
+<div id="inputContainer">
+    <input type="text" id="commandInput" placeholder="Enter command or message">
+    <button id="sendButton">Send</button>
+</div>
+
+<script>
+const messageArea = document.getElementById('messageArea');
+const commandInput = document.getElementById('commandInput');
+const sendButton = document.getElementById('sendButton');
+
+// List of spy-themed responses based on keywords
+const keywordResponses = [
+    { keywords: ['mission', 'operation', 'target'], response: "The mission is a go. Stay in the shadows." },
+    { keywords: ['danger', 'threat', 'enemy'], response: "The enemy is unaware. Proceed with stealth." },
+    { keywords: ['escape', 'exit', 'retreat'], response: "Retreat to the rendezvous point." },
+    { keywords: ['code', 'encrypt', 'cipher'], response: "The code is encrypted. Keep your cover." },
+    { keywords: ['information', 'intel', 'data'], response: "The intel is solid. Keep your ears open." },
+    { keywords: ['location', 'where'], response: "The location is secure. Keep moving." },
+    { keywords: ['help', 'assist'], response: "Always ready. Stay in the shadows." },
+    { keywords: ['status', 'update'], response: "All systems are operational." },
+    { keywords: ['danger', 'threat'], response: "Stay alert. The coast is not clear." },
+    { keywords: ['secret', 'hidden'], response: "Secrets stay in the shadows." },
+];
+
+// Fallback generic spy phrases
+const fallbackPhrases = [
+    "The eyes are everywhere.",
+    "Stay sharp.",
+    "The shadows are your allies.",
+    "Proceed with caution.",
+    "The operation is covert.",
+    "The night is dark, and so are we.",
+    "The signal is jammed.",
+    "The package is secured.",
+    "No one suspects a thing.",
+    "The coast is clear."
+];
+
+function addMessage(text) {
+    const messageDiv = document.createElement('div');
+    messageDiv.className = 'message';
+
+    const timestamp = new Date().toLocaleTimeString();
+    const timestampSpan = document.createElement('span');
+    timestampSpan.className = 'timestamp';
+    timestampSpan.textContent = `[${timestamp}]`;
+
+    const messageText = document.createElement('span');
+    messageText.className = 'message-text';
+    messageText.textContent = text;
+
+    messageDiv.appendChild(timestampSpan);
+    messageDiv.appendChild(messageText);
+    messageArea.appendChild(messageDiv);
+    messageArea.scrollTop = messageArea.scrollHeight;
+}
+
+function getContextualResponse(userText) {
+    const lowerText = userText.toLowerCase();
+    for (let pair of keywordResponses) {
+        for (let keyword of pair.keywords) {
+            if (lowerText.includes(keyword)) {
+                return pair.response;
+            }
+        }
+    }
+    // If no keywords matched, pick a random fallback phrase
+    const index = Math.floor(Math.random() * fallbackPhrases.length);
+    return fallbackPhrases[index];
+}
+
+function handleSend() {
+    const userText = commandInput.value.trim();
+    if (userText !== "") {
+        addMessage(`You: ${userText}`);
+        // Generate context-aware response
+        const response = getContextualResponse(userText);
+        setTimeout(() => {
+            addMessage(`Agent: ${response}`);
+        }, 500);
+        commandInput.value = '';
+    }
+}
+
+sendButton.addEventListener('click', handleSend);
+commandInput.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') {
+        handleSend();
+    }
+});
+</script>
+
+<script></script></body></html>
